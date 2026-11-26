@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-bed9a45a4b746c06f3fd49face1c68b0.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Rubén Hernández Murillo">
+  <title>Reproducible Research 2021</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #657b83; background-color: #fdf6e3; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #657b83; } /* Normal */
+    code span.al { color: #d33682; font-weight: bold; } /* Alert */
+    code span.an { color: #268bd2; } /* Annotation */
+    code span.at { color: #268bd2; } /* Attribute */
+    code span.bn { color: #2aa198; } /* BaseN */
+    code span.bu { color: #cb4b16; } /* BuiltIn */
+    code span.cf { color: #859900; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #2aa198; } /* Char */
+    code span.cn { color: #2aa198; font-weight: bold; } /* Constant */
+    code span.co { color: #93a1a1; font-style: italic; } /* Comment */
+    code span.cv { color: #2aa198; } /* CommentVar */
+    code span.do { color: #dc322f; } /* Documentation */
+    code span.dt { color: #b58900; font-weight: bold; } /* DataType */
+    code span.dv { color: #2aa198; } /* DecVal */
+    code span.er { color: #dc322f; text-decoration: underline; } /* Error */
+    code span.ex { color: #268bd2; font-weight: bold; } /* Extension */
+    code span.fl { color: #2aa198; } /* Float */
+    code span.fu { color: #268bd2; } /* Function */
+    code span.im { color: #2aa198; } /* Import */
+    code span.in { color: #b58900; } /* Information */
+    code span.kw { color: #859900; font-weight: bold; } /* Keyword */
+    code span.op { color: #859900; } /* Operator */
+    code span.ot { color: #859900; } /* Other */
+    code span.pp { color: #cb4b16; } /* Preprocessor */
+    code span.re { color: #268bd2; background-color: #eee8d5; } /* RegionMarker */
+    code span.sc { color: #dc322f; } /* SpecialChar */
+    code span.ss { color: #dc322f; } /* SpecialString */
+    code span.st { color: #2aa198; } /* String */
+    code span.va { color: #268bd2; } /* Variable */
+    code span.vs { color: #2aa198; } /* VerbatimString */
+    code span.wa { color: #cb4b16; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-76dc3cd2c621eca00b8d1210aaa3cbf7.css">
+  <link rel="stylesheet" href="custom.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Reproducible Research 2021</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Rubén Hernández Murillo
+</div>
+</div>
+</div>
+
+  <p class="date">March 2021</p>
+</section>
+<section id="principles" class="slide level2">
+<h2>Principles</h2>
+<ol type="1">
+<li>Use <a href="https://plain-text.co/">plain text</a></li>
+<li>Use <a href="https://git-scm.com/">Git</a></li>
+<li>Use <a href="https://bookdown.org/yihui/rmarkdown/">R Markdown</a></li>
+<li>Use <a href="https://www.datascienceatthecommandline.com/">the command line</a></li>
+</ol>
+</section>
+<section>
+<section id="use-plain-text" class="title-slide slide level1 center">
+<h1>1. Use Plain text</h1>
+
+</section>
+<section id="plain-text" class="slide level2">
+<h2>Plain text</h2>
+<ul>
+<li>Code:
+<ul>
+<li><a href="https://www.datanovia.com/en/blog/r-coding-style-best-practices/"><code>R</code> coding styles</a>
+<ul>
+<li><a href="https://styler.r-lib.org/"><code>styler</code></a></li>
+<li><a href="https://github.com/jimhester/lintr"><code>lintr</code></a></li>
+</ul></li>
+<li><a href="https://www.python.org/dev/peps/pep-0008/"><code>python</code> PEP-8</a></li>
+</ul></li>
+<li>Documentation:
+<ul>
+<li><a href="https://www.writethedocs.org/guide/docs-as-code/">Doc as Code</a></li>
+<li><a href="https://r-pkgs.org/man.html">roxygen2</a></li>
+</ul></li>
+<li>Data:
+<ul>
+<li><a href="https://kbroman.org/dataorg/pages/csv_files.html">CSV</a></li>
+<li><a href="https://cran.r-project.org/web/packages/git2rdata/vignettes/plain_text.html">git2rdata</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="programming-best-practices" class="slide level2">
+<h2>Programming best practices</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>Name objects wisely
+<ul>
+<li>functions: use verbs</li>
+<li>variables: use nouns</li>
+<li><code>snake_case</code> vs.&nbsp;<code>camelCase</code></li>
+</ul></li>
+<li>Document code and data
+<ul>
+<li>Comment code abundantly</li>
+<li>Treat comments as code (code becomes documentation)
+<ul>
+<li>functions</li>
+<li>data</li>
+</ul></li>
+</ul></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Programming paradigms
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Literate_programming">Literate</a>
+<ul>
+<li><code>Jupyter notebooks</code></li>
+<li><code>R-Markdown</code></li>
+</ul></li>
+<li><a href="https://en.wikipedia.org/wiki/Functional_programming">Functional</a>
+<ul>
+<li><code>Pure functions</code>
+<ul>
+<li>Inputs <code>-&gt;</code> output</li>
+<li>No side-effects</li>
+</ul></li>
+<li>In <code>R</code>, use <span class="alert"><code>purrr</code></span></li>
+</ul></li>
+</ul></li>
+</ul>
+</div></div>
+</section>
+<section id="plain-text-tools" class="slide level2">
+<h2>Plain text tools</h2>
+<ul>
+<li><a href="https://pandoc.org"><code>Pandoc</code></a>
+<ul>
+<li>A universal document converter.</li>
+<li>Can create standalone documents using <em>templates</em> with variables</li>
+</ul></li>
+<li><a href="https://daringfireball.net/projects/markdown/"><code>Markdown</code></a>
+<ul>
+<li>A simple formatting syntax to easily write <strong>human-readable</strong> documents</li>
+<li>Documents can be converted to valid HTML, PDF, DOCX and other formats</li>
+</ul></li>
+<li><a href="https://code.visualstudio.com/"><code>VS Code</code></a>
+<ul>
+<li>Based on <code>JavaScript</code></li>
+<li>Rich <em>extensions</em> ecosystem
+<ul>
+<li>Coding style</li>
+<li>Markdown</li>
+<li>Python, R, Stata</li>
+<li>Remote servers</li>
+</ul></li>
+</ul></li>
+</ul>
+</section></section>
+<section>
+<section id="use-git" class="title-slide slide level1 center">
+<h1>2. Use Git</h1>
+
+</section>
+<section id="git" class="slide level2">
+<h2>Git</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><a href="https://git-scm.com/book/en/v2">Git book</a></li>
+<li><span class="alert">Distributed</span> version control system
+<ul>
+<li>Version control <strong>is not a backup system</strong></li>
+<li>Each collaborator has a copy of the entire history</li>
+<li>Git does not require <a href="https://github.com">GitHub</a></li>
+</ul></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>GitHub provides additional <a href="https://github.com/features">functionality</a>
+<ul>
+<li>Graphic interface</li>
+<li>Wikis</li>
+<li>Issue tracker</li>
+<li>Pages (create webpages)</li>
+<li>Releases (code binaries)</li>
+<li>CD/CI</li>
+<li><a href="https://github.com/features/codespaces"><code>Codespaces</code></a></li>
+</ul></li>
+</ul>
+</div></div>
+</section>
+<section id="organizing-a-new-project" class="slide level2">
+<h2>Organizing a new project</h2>
+<ul>
+<li>Starting new project</li>
+<li>Basic folders</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="" aria-label="1"></a><span class="ex">$</span> mkdir new_project</span>
+<span id="cb1-2"><a href="" aria-label="2"></a><span class="ex">$</span> mkdir src doc dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Folder structure</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="" aria-label="1"></a><span class="ex">new_project/</span></span>
+<span id="cb2-2"><a href="" aria-label="2"></a><span class="ex">├──</span> dat    <span class="co"># data</span></span>
+<span id="cb2-3"><a href="" aria-label="3"></a><span class="ex">├──</span> doc    <span class="co"># documents</span></span>
+<span id="cb2-4"><a href="" aria-label="4"></a><span class="ex">└──</span> src    <span class="co"># source code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="initialize-git-repository" class="slide level2">
+<h2>Initialize git repository</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="" aria-label="1"></a><span class="ex">$</span> git init</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="" aria-label="1"></a><span class="ex">new_project/</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="ex">├──</span> .git        <span class="co"># Git creates this folder</span></span>
+<span id="cb4-3"><a href="" aria-label="3"></a><span class="ex">│</span>   ├── HEAD</span>
+<span id="cb4-4"><a href="" aria-label="4"></a><span class="ex">│</span>   ├── config</span>
+<span id="cb4-5"><a href="" aria-label="5"></a><span class="ex">│</span>   ├── description</span>
+<span id="cb4-6"><a href="" aria-label="6"></a><span class="ex">│</span>   ├── hooks</span>
+<span id="cb4-7"><a href="" aria-label="7"></a><span class="ex">│</span>   │   ├── applypatch-msg.sample</span>
+<span id="cb4-8"><a href="" aria-label="8"></a><span class="ex">│</span>   │   ├── commit-msg.sample</span>
+<span id="cb4-9"><a href="" aria-label="9"></a><span class="ex">│</span>   │   ├── fsmonitor-watchman.sample</span>
+<span id="cb4-10"><a href="" aria-label="10"></a><span class="ex">│</span>   │   ├── post-update.sample</span>
+<span id="cb4-11"><a href="" aria-label="11"></a><span class="ex">│</span>   │   ├── pre-applypatch.sample</span>
+<span id="cb4-12"><a href="" aria-label="12"></a><span class="ex">│</span>   │   ├── pre-commit.sample</span>
+<span id="cb4-13"><a href="" aria-label="13"></a><span class="ex">│</span>   │   ├── pre-merge-commit.sample</span>
+<span id="cb4-14"><a href="" aria-label="14"></a><span class="ex">│</span>   │   ├── pre-push.sample</span>
+<span id="cb4-15"><a href="" aria-label="15"></a><span class="ex">│</span>   │   ├── pre-rebase.sample</span>
+<span id="cb4-16"><a href="" aria-label="16"></a><span class="ex">│</span>   │   ├── pre-receive.sample</span>
+<span id="cb4-17"><a href="" aria-label="17"></a><span class="ex">│</span>   │   ├── prepare-commit-msg.sample</span>
+<span id="cb4-18"><a href="" aria-label="18"></a><span class="ex">│</span>   │   └── update.sample</span>
+<span id="cb4-19"><a href="" aria-label="19"></a><span class="ex">│</span>   ├── info</span>
+<span id="cb4-20"><a href="" aria-label="20"></a><span class="ex">│</span>   │   └── exclude</span>
+<span id="cb4-21"><a href="" aria-label="21"></a><span class="ex">│</span>   ├── objects</span>
+<span id="cb4-22"><a href="" aria-label="22"></a><span class="ex">│</span>   │   ├── info</span>
+<span id="cb4-23"><a href="" aria-label="23"></a><span class="ex">│</span>   │   └── pack</span>
+<span id="cb4-24"><a href="" aria-label="24"></a><span class="ex">│</span>   └── refs</span>
+<span id="cb4-25"><a href="" aria-label="25"></a><span class="ex">│</span>       ├── heads</span>
+<span id="cb4-26"><a href="" aria-label="26"></a><span class="ex">│</span>       └── tags</span>
+<span id="cb4-27"><a href="" aria-label="27"></a><span class="ex">├──</span> dat</span>
+<span id="cb4-28"><a href="" aria-label="28"></a><span class="ex">├──</span> doc</span>
+<span id="cb4-29"><a href="" aria-label="29"></a><span class="ex">└──</span> src</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="add-a-remote-repository" class="slide level2">
+<h2>Add a remote repository</h2>
+<ul>
+<li>In a network or external drive</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-label="1"></a><span class="ex">$</span> git init <span class="at">--bare</span> /d/bare-repos/new_project.git</span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="ex">$</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a><span class="ex">$</span> git remote add backup /d/bare-repos/new_project.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>In a GitHub server (<code>https</code>)</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="" aria-label="1"></a><span class="ex">$</span> git remote add origin https://github.com/username/new_project.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>In a GitLab server (<code>ssh</code>)</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="" aria-label="1"></a><span class="ex">$</span> git remote add gitlab git@gitlab.com:username/new_project.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="quick-git-tutorial" class="slide level2">
+<h2>Quick Git tutorial</h2>
+<p>See more at <a href="https://git-scm.com/docs/gittutorial" class="uri">https://git-scm.com/docs/gittutorial</a></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>clone, status</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="" aria-label="1"></a><span class="ex">$</span> git                       <span class="co"># Display basic help</span></span>
+<span id="cb8-2"><a href="" aria-label="2"></a><span class="ex">$</span> git help clone            <span class="co"># Open help page for clone on browser</span></span>
+<span id="cb8-3"><a href="" aria-label="3"></a><span class="ex">$</span> git status                <span class="co"># Display status of repository</span></span>
+<span id="cb8-4"><a href="" aria-label="4"></a><span class="ex">$</span> git log <span class="at">--oneline</span>         <span class="co"># Display commit logs, one line summary per commit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>create branch, rename, untrack</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="" aria-label="1"></a><span class="ex">$</span> git branch                <span class="co"># Show local branches</span></span>
+<span id="cb9-2"><a href="" aria-label="2"></a><span class="ex">$</span> git branch newbranch      <span class="co"># Create branch newbranch</span></span>
+<span id="cb9-3"><a href="" aria-label="3"></a><span class="ex">$</span> git mv file1 file2        <span class="co"># Rename file1 to file2</span></span>
+<span id="cb9-4"><a href="" aria-label="4"></a><span class="ex">$</span> git rm file1              <span class="co"># Delete file1 from index</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>stage, commit, push</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="" aria-label="1"></a><span class="ex">$</span> git add <span class="at">--all</span>             <span class="co"># Add all files to index</span></span>
+<span id="cb10-2"><a href="" aria-label="2"></a><span class="ex">$</span> git commit <span class="at">-m</span> <span class="st">"Message"</span>   <span class="co"># Commit changes with message</span></span>
+<span id="cb10-3"><a href="" aria-label="3"></a><span class="ex">$</span> git push <span class="at">-u</span> origin master <span class="co"># Push and track branch master to origin</span></span>
+<span id="cb10-4"><a href="" aria-label="4"></a><span class="ex">$</span> git ls-files              <span class="co"># List files in index</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>move branch, fetch, merge</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="" aria-label="1"></a><span class="ex">$</span> git checkout master       <span class="co"># Go to local branch master</span></span>
+<span id="cb11-2"><a href="" aria-label="2"></a><span class="ex">$</span> git fetch origin          <span class="co"># Fetch from remote origin</span></span>
+<span id="cb11-3"><a href="" aria-label="3"></a><span class="ex">$</span> git merge origin/master   <span class="co"># Merge remote branch into local</span></span>
+<span id="cb11-4"><a href="" aria-label="4"></a><span class="ex">$</span> git pull                  <span class="co"># Do not use git pull</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+</section>
+<section id="git-best-practices" class="slide level2">
+<h2>Git best practices</h2>
+<ul>
+<li>Commit related changes</li>
+<li>Commit often</li>
+<li>Don’t commit half-done work</li>
+<li>Test before you commit</li>
+<li>Write good commit messages</li>
+<li>Use branches
+<ul>
+<li>Ex. <code>production</code>, <code>development</code>, <code>testing</code></li>
+</ul></li>
+<li>Agree on workflow with collaborators
+<ul>
+<li>Ex. Only certain people can commit to <code>production</code></li>
+</ul></li>
+</ul>
+</section>
+<section id="version-control-for-data" class="slide level2">
+<h2>Version control for data</h2>
+<ul>
+<li><a href="https://dvc.org">DVC</a> Based on <code>python</code></li>
+<li><a href="https://github.com/dolthub/dolt">Dolt</a> Based on <code>SQL</code></li>
+<li><a href="https://git-lfs.github.com/">Git LFS</a> Based on <code>Git</code></li>
+</ul>
+</section></section>
+<section>
+<section id="use-r-markdown" class="title-slide slide level1 center">
+<h1>3. Use R-Markdown</h1>
+
+</section>
+<section id="r-markdown" class="slide level2">
+<h2>R-Markdown</h2>
+<ul>
+<li><a href="https://bookdown.org/yihui/rmarkdown-cookbook" class="uri">https://bookdown.org/yihui/rmarkdown-cookbook</a></li>
+<li>RStudio’s flavor of <code>Markdown</code></li>
+<li>Provides a framework for reproducible research:
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Literate_programming">literate programming</a></li>
+</ul></li>
+<li>Allows you to include <span class="alert"><code>R code chunks</code></span> in the source document
+<ul>
+<li>Inline code directives (mix code with plain text)</li>
+<li>The chunks are executed when the document is compiled</li>
+<li>Their output is included in the resulting report</li>
+</ul></li>
+<li>Execute code chunks in various languages
+<ul>
+<li><code>R</code>, <code>python</code>, <code>Stata</code>, <code>bash</code>,<code>JS</code></li>
+<li>Can register custom language engine</li>
+</ul></li>
+<li>Create reusable templates
+<ul>
+<li>Add parameters to document</li>
+</ul></li>
+</ul>
+</section>
+<section id="slide-with-r-output" class="slide level2">
+<h2>Slide with R Output</h2>
+<p>Code chunk:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="" aria-label="1"></a><span class="in">```{r cars, echo = TRUE, comment = ''}</span></span>
+<span id="cb12-2"><a href="" aria-label="2"></a><span class="fu">summary</span>(cars)</span>
+<span id="cb12-3"><a href="" aria-label="3"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="fu">summary</span>(cars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     speed           dist       
+ Min.   : 4.0   Min.   :  2.00  
+ 1st Qu.:12.0   1st Qu.: 26.00  
+ Median :15.0   Median : 36.00  
+ Mean   :15.4   Mean   : 42.98  
+ 3rd Qu.:19.0   3rd Qu.: 56.00  
+ Max.   :25.0   Max.   :120.00  </code></pre>
+</div>
+</div>
+</section>
+<section id="r-markdown-output-formats" class="slide level2">
+<h2>R-Markdown output formats</h2>
+<ul>
+<li>Reports</li>
+<li>Books</li>
+<li>Notebooks</li>
+<li>Presentations</li>
+<li>Dashboards</li>
+<li>Websites</li>
+<li>Shiny apps</li>
+</ul>
+</section>
+<section id="r-markdown-packages" class="slide level2">
+<h2>R-Markdown packages</h2>
+<ul>
+<li><a href="https://github.com/rstudio/pagedown"><code>pagedown</code></a>: paged HTML documents (letters, papers, …)</li>
+<li><a href="https://github.com/davidgohel/officedown"><code>officedown</code></a>: Word, PowerPoint</li>
+<li><a href="https://github.com/brentthorne/posterdown"><code>posterdown</code></a>: posters</li>
+<li><a href="https://bookdown.org/"><code>bookdown</code></a>: books</li>
+<li><a href="https://bookdown.org/yihui/blogdown/"><code>blogdown</code></a>: website</li>
+<li><a href="https://hugodown.r-lib.org/"><code>hugodown</code></a>: Hugo website</li>
+<li><a href="https://github.com/yihui/xaringan"><code>xaringan</code></a>: HTML presentation</li>
+</ul>
+</section>
+<section id="r-markdown-yaml-header" class="slide level2">
+<h2>R-Markdown YAML header</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a href="" aria-label="1"></a><span class="pp">---</span></span>
+<span id="cb15-2"><a href="" aria-label="2"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Title of the Report"</span></span>
+<span id="cb15-3"><a href="" aria-label="3"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"First Author and Second Author^[Thanks to our research assistant.]"</span></span>
+<span id="cb15-4"><a href="" aria-label="4"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> </span><span class="st">'November 26, 2026'</span></span>
+<span id="cb15-5"><a href="" aria-label="5"></a><span class="fu">output</span><span class="kw">:</span></span>
+<span id="cb15-6"><a href="" aria-label="6"></a><span class="at">  </span><span class="fu">word_document</span><span class="kw">:</span></span>
+<span id="cb15-7"><a href="" aria-label="7"></a><span class="at">    </span><span class="fu">fig_caption</span><span class="kw">:</span><span class="at"> </span><span class="ch">yes</span></span>
+<span id="cb15-8"><a href="" aria-label="8"></a><span class="at">    </span><span class="fu">keep_md</span><span class="kw">:</span><span class="at"> </span><span class="ch">yes</span></span>
+<span id="cb15-9"><a href="" aria-label="9"></a><span class="at">    </span><span class="fu">reference_docx</span><span class="kw">:</span><span class="at"> reference-template.docx</span></span>
+<span id="cb15-10"><a href="" aria-label="10"></a><span class="fu">fontsize</span><span class="kw">:</span><span class="at"> 12pt</span></span>
+<span id="cb15-11"><a href="" aria-label="11"></a><span class="fu">bibliography</span><span class="kw">:</span><span class="at"> bibliography.bib</span></span>
+<span id="cb15-12"><a href="" aria-label="12"></a><span class="fu">abstract</span><span class="kw">:</span><span class="at"> </span><span class="st">"A short summary of the report. The YAML header sets the title,</span></span>
+<span id="cb15-13"><a href="" aria-label="13"></a><span class="st">  authors, date, output format, Word template, and bibliography in one place."</span></span>
+<span id="cb15-14"><a href="" aria-label="14"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section></section>
+<section>
+<section id="r-packages" class="title-slide slide level1 center">
+<h1>R packages</h1>
+
+</section>
+<section id="r-packages-1" class="slide level2">
+<h2>R packages</h2>
+<p>See Chapter 2 in <a href="https://r-pkgs.org/" class="uri">https://r-pkgs.org/</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">library</span>(devtools)</span>
+<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">library</span>(fs)</span>
+<span id="cb16-3"><a href="" aria-label="3"></a></span>
+<span id="cb16-4"><a href="" aria-label="4"></a>devtools<span class="sc">::</span><span class="fu">create_package</span>(<span class="st">'newpackage'</span>)    <span class="co"># Creates package folder</span></span>
+<span id="cb16-5"><a href="" aria-label="5"></a>usethis<span class="sc">::</span><span class="fu">use_git</span>()                        <span class="co"># Initializes Git repo</span></span>
+<span id="cb16-6"><a href="" aria-label="6"></a>usethis<span class="sc">::</span><span class="fu">use_readme_md</span>()                  <span class="co"># Creates `./Readme.md`</span></span>
+<span id="cb16-7"><a href="" aria-label="7"></a>usethis<span class="sc">::</span><span class="fu">use_mit_license</span>()                <span class="co"># Creates `./LICENSE` and `./LICENSE.md`</span></span>
+<span id="cb16-8"><a href="" aria-label="8"></a></span>
+<span id="cb16-9"><a href="" aria-label="9"></a>fs<span class="sc">::</span><span class="fu">dir_tree</span>()                            <span class="co"># Displays folder tree</span></span>
+<span id="cb16-10"><a href="" aria-label="10"></a>usethis<span class="sc">::</span><span class="fu">use_package</span>(<span class="st">'dplyr'</span>)             <span class="co"># Imports `dplyr` into package</span></span>
+<span id="cb16-11"><a href="" aria-label="11"></a>usethis<span class="sc">::</span><span class="fu">use_r</span>(<span class="st">'first_function'</span>)          <span class="co"># Creates and opens `R/first_function.R`</span></span>
+<span id="cb16-12"><a href="" aria-label="12"></a>usethis<span class="sc">::</span><span class="fu">use_data_raw</span>(<span class="st">'new_data'</span>)         <span class="co"># Creates script `data-raw/new_data.R`</span></span>
+<span id="cb16-13"><a href="" aria-label="13"></a></span>
+<span id="cb16-14"><a href="" aria-label="14"></a>devtools<span class="sc">::</span><span class="fu">load_all</span>()                      <span class="co"># Loads scripts in `R/`</span></span>
+<span id="cb16-15"><a href="" aria-label="15"></a>devtools<span class="sc">::</span><span class="fu">document</span>()                      <span class="co"># Uses `roxygen` to create documentation from comments</span></span>
+<span id="cb16-16"><a href="" aria-label="16"></a>devtools<span class="sc">::</span><span class="fu">check</span>()                         <span class="co"># Checks package files</span></span>
+<span id="cb16-17"><a href="" aria-label="17"></a>devtools<span class="sc">::</span><span class="fu">install</span>()                       <span class="co"># Installs the package</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="data-in-r-package" class="slide level2">
+<h2>Data in R package</h2>
+<ul>
+<li><span class="alert"><code>data/ssrn_ids.rda</code></span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_data_raw</span>(<span class="st">'ssrn_ids'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="explain-how-the-raw-data-is-prepared" class="slide level2">
+<h2>Explain how the raw data is prepared</h2>
+<ul>
+<li><span class="alert"><code>data-raw/ssrn_ids.R</code></span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="do">## code to prepare `ssrn_ids` dataset</span></span>
+<span id="cb18-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># SSRN has special page with COVID-19 research</span></span>
+<span id="cb18-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># MedRN: Interdisciplinary Coronavirus &amp; Infectious Disease Related Research (Topic)</span></span>
+<span id="cb18-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># The results are sorted by downloads</span></span>
+<span id="cb18-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># The default page shows 50 results</span></span>
+<span id="cb18-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># As of 3/3/2021 there were 4,984  results in 100 pages</span></span>
+<span id="cb18-8"><a href="" aria-hidden="true" tabindex="-1"></a>main_url <span class="ot">&lt;-</span> <span class="st">'https://papers.ssrn.com/sol3/JELJOUR_Results.cfm?form_name=journalBrowse&amp;journal_id=3526437'</span></span>
+<span id="cb18-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Read first page of results site</span></span>
+<span id="cb18-11"><a href="" aria-hidden="true" tabindex="-1"></a>number_of_pages <span class="ot">&lt;-</span> <span class="fu">determine_number_of_pages_ssrn</span>(main_url)</span>
+<span id="cb18-12"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Form urls of pages</span></span>
+<span id="cb18-14"><a href="" aria-hidden="true" tabindex="-1"></a>urls <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">'https://papers.ssrn.com/sol3/JELJOUR_Results.cfm?npage='</span>,<span class="dv">1</span><span class="sc">:</span>number_of_pages,<span class="st">'&amp;form_name=journalBrowse&amp;journal_id=3526437&amp;Network=no&amp;lim=false'</span>)</span>
+<span id="cb18-15"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-16"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Download the papers data in serial</span></span>
+<span id="cb18-17"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Process slowly to not burden their server</span></span>
+<span id="cb18-18"><a href="" aria-hidden="true" tabindex="-1"></a>ssrn_ids <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb18-19"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-20"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-21"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">11</span><span class="sc">:</span><span class="fu">length</span>(urls)) {</span>
+<span id="cb18-22"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-23"><a href="" aria-hidden="true" tabindex="-1"></a>  ssrn_ids[[i]] <span class="ot">&lt;-</span> <span class="fu">extract_ssrn_links</span>(urls[[i]])</span>
+<span id="cb18-24"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Wait [2,10] seconds after each and [11,30] after each 10</span></span>
+<span id="cb18-25"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> ( i <span class="sc">%%</span> <span class="dv">10</span> ) {</span>
+<span id="cb18-26"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Sys.sleep</span>(<span class="fu">sample</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">10</span>,<span class="dv">1</span>))</span>
+<span id="cb18-27"><a href="" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb18-28"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(glue<span class="sc">::</span><span class="fu">glue</span>(<span class="st">'Finished processing results page No. {i} of {number_of_pages} total pages.'</span>))</span>
+<span id="cb18-29"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Sys.sleep</span>(<span class="fu">sample</span>(<span class="dv">11</span><span class="sc">:</span><span class="dv">30</span>,<span class="dv">1</span>))</span>
+<span id="cb18-30"><a href="" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb18-31"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-32"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-33"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Now we flatten the list</span></span>
+<span id="cb18-34"><a href="" aria-hidden="true" tabindex="-1"></a>ssrn_ids <span class="ot">&lt;-</span> <span class="fu">unlist</span>(ssrn_ids)</span>
+<span id="cb18-35"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-36"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep unique values</span></span>
+<span id="cb18-37"><a href="" aria-hidden="true" tabindex="-1"></a>ssrn_ids <span class="ot">&lt;-</span> <span class="fu">unique</span>(ssrn_ids)</span>
+<span id="cb18-38"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-39"><a href="" aria-hidden="true" tabindex="-1"></a><span class="do">## Finally, save data to package</span></span>
+<span id="cb18-40"><a href="" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_data</span>(ssrn_ids, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="document-generated-data" class="slide level2">
+<h2>Document generated data</h2>
+<ul>
+<li><span class="alert"><code>R/ssrn_ids.R</code></span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a><span class="co">#' ssrn_ids</span></span>
+<span id="cb19-2"><a href="" aria-label="2"></a><span class="co">#' Ids of COVID papers from SSRN</span></span>
+<span id="cb19-3"><a href="" aria-label="3"></a><span class="co">#'</span></span>
+<span id="cb19-4"><a href="" aria-label="4"></a><span class="co">#' @format A dataframe or character vector of length 4,612 containing SSNR paper ids</span></span>
+<span id="cb19-5"><a href="" aria-label="5"></a><span class="co">#' @source https://www.ssrn.org from the special page on</span></span>
+<span id="cb19-6"><a href="" aria-label="6"></a><span class="co">#'         MedRN: Interdisciplinary Coronavirus &amp; Infectious Disease Related Research</span></span>
+<span id="cb19-7"><a href="" aria-label="7"></a><span class="co">#'         Retrieved on 3/3/2021</span></span>
+<span id="cb19-8"><a href="" aria-label="8"></a><span class="st">"ssrn_ids"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section></section>
+<section>
+<section id="use-the-command-line" class="title-slide slide level1 center">
+<h1>4. Use the Command Line</h1>
+
+</section>
+<section id="command-line-tools" class="slide level2">
+<h2>Command line tools</h2>
+<ul>
+<li>Now: <span class="alert">Git-bash</span></li>
+<li>Soon: <span class="alert">WSL</span></li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.gnu.org/software/make/manual/make.html#Syntax-of-Functions"><code>make</code></a></td>
+<td>Organize projects from the command line</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.gnu.org/software/findutils/"><code>find</code></a></td>
+<td>Find stuff on hard disk</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.gnu.org/software/grep/"><code>grep</code></a></td>
+<td>Search text strings in files</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.gnu.org/software/sed/"><code>sed</code></a></td>
+<td>Stream editor, find/replace/insert/delete</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.gnu.org/software/gawk/manual/gawk.html"><code>awk</code></a></td>
+<td>Process text data from files</td>
+</tr>
+<tr class="even">
+<td><a href="https://curl.se/"><code>curl</code></a></td>
+<td>Transfer data with URLs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="try-this">Try this</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="" aria-label="1"></a><span class="ex">$</span> curl cht.sh</span>
+<span id="cb20-2"><a href="" aria-label="2"></a><span class="ex">$</span> curl cht.sh/grep</span>
+<span id="cb20-3"><a href="" aria-label="3"></a><span class="ex">$</span> curl cht.sh/make</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section></section>
+<section>
+<section id="dotfiles" class="title-slide slide level1 center">
+<h1>Dotfiles</h1>
+
+</section>
+<section id="sshconfig" class="slide level2">
+<h2><code>~/.ssh/config</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="" aria-label="1"></a><span class="ex">Host</span> workserver</span>
+<span id="cb21-2"><a href="" aria-label="2"></a>  <span class="ex">User</span> username</span>
+<span id="cb21-3"><a href="" aria-label="3"></a>  <span class="ex">HostName</span> 192.0.2.10</span>
+<span id="cb21-4"><a href="" aria-label="4"></a>  <span class="ex">ServerAliveInterval</span> 360</span>
+<span id="cb21-5"><a href="" aria-label="5"></a>  <span class="ex">ProxyJump</span> username@gateway.example.com</span>
+<span id="cb21-6"><a href="" aria-label="6"></a>  <span class="ex">IdentityFile</span> ~/.ssh/id_ed25519</span>
+<span id="cb21-7"><a href="" aria-label="7"></a></span>
+<span id="cb21-8"><a href="" aria-label="8"></a><span class="ex">Host</span> github.com</span>
+<span id="cb21-9"><a href="" aria-label="9"></a>  <span class="ex">HostName</span>              ssh.github.com</span>
+<span id="cb21-10"><a href="" aria-label="10"></a>  <span class="ex">Port</span>                  443</span>
+<span id="cb21-11"><a href="" aria-label="11"></a>  <span class="ex">ProxyCommand</span>          /c/Program\ Files/Git/mingw64/bin/connect <span class="at">-H</span> proxy.example.com:8080  %h %p</span>
+<span id="cb21-12"><a href="" aria-label="12"></a>  <span class="ex">ServerAliveInterval</span>   30</span>
+<span id="cb21-13"><a href="" aria-label="13"></a>  <span class="ex">IdentityFile</span>          ~/.ssh/id_ed25519</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="gitconfig" class="slide level2">
+<h2><code>~/.gitconfig</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource ini number-lines code-with-copy"><code class="sourceCode ini"><span id="cb22-1"><a href="" aria-label="1"></a><span class="kw">[user]</span></span>
+<span id="cb22-2"><a href="" aria-label="2"></a><span class="co"># Change local user name and email in different repos with</span></span>
+<span id="cb22-3"><a href="" aria-label="3"></a><span class="co"># git config --local user.email "other@example.com"</span></span>
+<span id="cb22-4"><a href="" aria-label="4"></a><span class="dt">    name </span><span class="ot">=</span><span class="st"> Your Name</span></span>
+<span id="cb22-5"><a href="" aria-label="5"></a><span class="dt">    email </span><span class="ot">=</span><span class="st"> you@example.com</span></span>
+<span id="cb22-6"><a href="" aria-label="6"></a><span class="kw">[http]</span></span>
+<span id="cb22-7"><a href="" aria-label="7"></a><span class="dt">    proxy </span><span class="ot">=</span></span>
+<span id="cb22-8"><a href="" aria-label="8"></a><span class="dt">    sslVersion </span><span class="ot">=</span><span class="st"> tlsv1.2</span></span>
+<span id="cb22-9"><a href="" aria-label="9"></a><span class="kw">[https]</span></span>
+<span id="cb22-10"><a href="" aria-label="10"></a><span class="dt">    sslCAInfo </span><span class="ot">=</span><span class="st"> ~/certs/ca-bundle.crt</span></span>
+<span id="cb22-11"><a href="" aria-label="11"></a><span class="dt">    proxy </span><span class="ot">=</span></span>
+<span id="cb22-12"><a href="" aria-label="12"></a><span class="dt">    sslVersion </span><span class="ot">=</span><span class="st"> tlsv1.2</span></span>
+<span id="cb22-13"><a href="" aria-label="13"></a><span class="kw">[http "https://github.example.com"]</span></span>
+<span id="cb22-14"><a href="" aria-label="14"></a><span class="dt">    proxy </span><span class="ot">=</span></span>
+<span id="cb22-15"><a href="" aria-label="15"></a><span class="dt">    sslCAInfo </span><span class="ot">=</span><span class="st"> ~/certs/ca-bundle.crt</span></span>
+<span id="cb22-16"><a href="" aria-label="16"></a><span class="dt">    sslVersion </span><span class="ot">=</span><span class="st"> tlsv1.2</span></span>
+<span id="cb22-17"><a href="" aria-label="17"></a><span class="kw">[http "https://github.com"]</span></span>
+<span id="cb22-18"><a href="" aria-label="18"></a><span class="dt">    proxy </span><span class="ot">=</span><span class="st"> http://proxy.example.com:8080</span></span>
+<span id="cb22-19"><a href="" aria-label="19"></a><span class="kw">[core]</span></span>
+<span id="cb22-20"><a href="" aria-label="20"></a><span class="dt">    editor </span><span class="ot">=</span><span class="st"> code --wait</span></span>
+<span id="cb22-21"><a href="" aria-label="21"></a><span class="dt">    autocrlf </span><span class="ot">=</span><span class="st"> input</span></span>
+<span id="cb22-22"><a href="" aria-label="22"></a><span class="dt">    safecrlf </span><span class="ot">=</span><span class="st"> </span><span class="kw">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="rprofile" class="slide level2">
+<h2><code>~/.Rprofile</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="" aria-label="1"></a><span class="do">## .Rprofile</span></span>
+<span id="cb23-2"><a href="" aria-label="2"></a><span class="do">## R Studio Profile File</span></span>
+<span id="cb23-3"><a href="" aria-label="3"></a></span>
+<span id="cb23-4"><a href="" aria-label="4"></a><span class="do">## Add info for package development</span></span>
+<span id="cb23-5"><a href="" aria-label="5"></a><span class="fu">options</span>(</span>
+<span id="cb23-6"><a href="" aria-label="6"></a>  <span class="at">usethis.full_name =</span> <span class="st">"Your Name"</span>,</span>
+<span id="cb23-7"><a href="" aria-label="7"></a>  <span class="at">usethis.description =</span> <span class="fu">list</span>(</span>
+<span id="cb23-8"><a href="" aria-label="8"></a>    <span class="st">`</span><span class="at">Authors@R</span><span class="st">`</span> <span class="ot">=</span> <span class="st">'person("First", "Last",</span></span>
+<span id="cb23-9"><a href="" aria-label="9"></a><span class="st">    email = "you@example.com", role = c("aut", "cre"),</span></span>
+<span id="cb23-10"><a href="" aria-label="10"></a><span class="st">    comment = c(ORCID = "0000-0000-0000-0000"))'</span>,</span>
+<span id="cb23-11"><a href="" aria-label="11"></a>    <span class="at">License =</span> <span class="st">"MIT + file LICENSE"</span>,</span>
+<span id="cb23-12"><a href="" aria-label="12"></a>    <span class="at">Version =</span> <span class="st">"0.0.0.9000"</span></span>
+<span id="cb23-13"><a href="" aria-label="13"></a>  ),</span>
+<span id="cb23-14"><a href="" aria-label="14"></a>  <span class="at">usethis.protocol  =</span> <span class="st">"ssh"</span></span>
+<span id="cb23-15"><a href="" aria-label="15"></a>)</span>
+<span id="cb23-16"><a href="" aria-label="16"></a></span>
+<span id="cb23-17"><a href="" aria-label="17"></a><span class="do">## Set custom path for installed packages</span></span>
+<span id="cb23-18"><a href="" aria-label="18"></a>r <span class="ot">&lt;-</span> R.version</span>
+<span id="cb23-19"><a href="" aria-label="19"></a>myPath <span class="ot">&lt;-</span> <span class="fu">.libPaths</span>()</span>
+<span id="cb23-20"><a href="" aria-label="20"></a><span class="co"># Add custom path</span></span>
+<span id="cb23-21"><a href="" aria-label="21"></a>myPath <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">paste0</span>(<span class="st">"~/R/custom-lib/"</span>,r<span class="sc">$</span>major,<span class="st">"."</span>,r<span class="sc">$</span>minor), myPath)</span>
+<span id="cb23-22"><a href="" aria-label="22"></a><span class="fu">.libPaths</span>(myPath)</span>
+<span id="cb23-23"><a href="" aria-label="23"></a><span class="fu">rm</span>(r,myPath)</span>
+<span id="cb23-24"><a href="" aria-label="24"></a></span>
+<span id="cb23-25"><a href="" aria-label="25"></a><span class="co"># Options for Blogdown</span></span>
+<span id="cb23-26"><a href="" aria-label="26"></a><span class="fu">options</span>(<span class="at">blogdown.ext =</span> <span class="st">'.Rmd'</span>, <span class="at">blogdown.author =</span> <span class="st">'Your Name'</span>)</span>
+<span id="cb23-27"><a href="" aria-label="27"></a></span>
+<span id="cb23-28"><a href="" aria-label="28"></a><span class="do">## Options for messages to appear on first run.</span></span>
+<span id="cb23-29"><a href="" aria-label="29"></a>.First <span class="ot">&lt;-</span> <span class="cf">function</span>(){</span>
+<span id="cb23-30"><a href="" aria-label="30"></a>  <span class="co"># Welcome message</span></span>
+<span id="cb23-31"><a href="" aria-label="31"></a>  <span class="fu">message</span>(<span class="st">"Welcome back!</span><span class="sc">\n</span><span class="st">"</span>,<span class="st">"working directory is: "</span>, <span class="fu">getwd</span>())</span>
+<span id="cb23-32"><a href="" aria-label="32"></a>  <span class="fu">message</span>(<span class="st">"Proxy server is: "</span> , <span class="fu">Sys.getenv</span>(<span class="st">"http_proxy"</span>))</span>
+<span id="cb23-33"><a href="" aria-label="33"></a>  <span class="fu">message</span>(<span class="st">"HTTP User Agent is: "</span> , <span class="fu">options</span>(<span class="st">"HTTPUserAgent"</span>))</span>
+<span id="cb23-34"><a href="" aria-label="34"></a>  <span class="fu">message</span>(<span class="st">'R library path is '</span>, <span class="fu">.libPaths</span>()[<span class="dv">1</span>])</span>
+<span id="cb23-35"><a href="" aria-label="35"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section></section>
+<section>
+<section id="additional-tools" class="title-slide slide level1 center">
+<h1>Additional Tools</h1>
+
+</section>
+<section id="vs-code-extensions" class="slide level2">
+<h2>VS Code extensions</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>Live Server</li>
+<li>GitLens</li>
+<li>Python</li>
+<li>Markdown All in One</li>
+<li>Markdown Preview Enhanced</li>
+<li>Markdown Memo</li>
+<li>Better comments</li>
+<li>Bracket Pair Colorizer</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>ESLint</li>
+<li>Prettier - Code Formatter</li>
+<li>Text Pastry</li>
+<li>Prettify JSON</li>
+<li>Remote Development</li>
+<li>Remote - SSH: Edit configuration</li>
+<li>Material Icon Theme</li>
+<li>Cobalt2 Theme</li>
+</ul>
+</div></div>
+</section>
+<section id="additional-resources" class="slide level2">
+<h2>Additional resources</h2>
+<ul>
+<li><a href="https://monashdatafluency.github.io/r-rep-res/">Reproducible research in R</a></li>
+<li><a href="https://bookdown.org/yihui/rmarkdown-cookbook/">Rmarkdown Cookbook</a></li>
+<li><a href="https://kdestasio.github.io/post/r_best_practices/">R best practices</a></li>
+<li><a href="https://happygitwithr.com/">Happy Git with R</a></li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p><a href="https://rubenhm.org/talks/reproducible-research-2021">rubenhm.org/talks/reproducible-research-2021</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1100,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                // default icon
+                link.classList.add("external");
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

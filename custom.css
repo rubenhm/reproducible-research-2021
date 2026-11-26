@@ -1,0 +1,30 @@
+/* Plain style shared with the fedcomms and fdic2022 talks. */
+.reveal {
+  font-size: 30px;
+}
+
+.reveal section h1,
+.reveal section h2,
+.reveal section h3 {
+  text-transform: none;
+  font-weight: 600;
+}
+
+.reveal ul li {
+  margin: 0;
+  padding: 0.05em;
+}
+
+.reveal ul li ul li {
+  margin-left: 0.5em;
+  padding: 0.05em;
+}
+
+/* Emphasis that was red text in the original slides */
+.reveal .alert {
+  color: firebrick;
+}
+
+.reveal pre code {
+  max-height: 560px;
+}

@@ -1,0 +1,573 @@
+---
+title: "Reproducible Research 2021"
+author: "Rubén Hernández Murillo"
+date: "March 27, 2021"
+date-format: "MMMM YYYY"
+format:
+  revealjs:
+    footer: "[rubenhm.org/talks/reproducible-research-2021](https://rubenhm.org/talks/reproducible-research-2021)"
+    css: custom.css
+    highlight-style: solarized
+    controls: true
+    slide-number: c/t
+    show-slide-number: all
+    width: 1100
+    link-external-icon: true
+    link-external-newwindow: true
+    embed-resources: false
+    html-math-method: plain    # no math here; keeps MathJax (CDN) out of the page
+---
+
+## Principles
+
+1. Use [plain text](https://plain-text.co/)
+1. Use [Git](https://git-scm.com/)
+1. Use [R Markdown](https://bookdown.org/yihui/rmarkdown/)
+1. Use [the command line](https://www.datascienceatthecommandline.com/)
+
+# 1. Use Plain text
+
+## Plain text
+
++ Code:
+  - [`R` coding styles](https://www.datanovia.com/en/blog/r-coding-style-best-practices/)
+      - [`styler`](https://styler.r-lib.org/)
+      - [`lintr`](https://github.com/jimhester/lintr)
+  - [`python` PEP-8](https://www.python.org/dev/peps/pep-0008/)
++ Documentation:
+  - [Doc as Code](https://www.writethedocs.org/guide/docs-as-code/)
+  - [roxygen2](https://r-pkgs.org/man.html)
++ Data:
+  - [CSV](https://kbroman.org/dataorg/pages/csv_files.html)
+  - [git2rdata](https://cran.r-project.org/web/packages/git2rdata/vignettes/plain_text.html)
+
+## Programming best practices
+
+:::: {.columns}
+::: {.column width="50%"}
++ Name objects wisely
+    + functions: use verbs
+    + variables: use nouns
+    + `snake_case` vs. `camelCase`
++ Document code and data
+  + Comment code abundantly
+  + Treat comments as code (code becomes documentation)
+      + functions
+      + data
+:::
+::: {.column width="50%"}
++ Programming paradigms
+  + [Literate](https://en.wikipedia.org/wiki/Literate_programming)
+      + `Jupyter notebooks`
+      + `R-Markdown`
+  + [Functional](https://en.wikipedia.org/wiki/Functional_programming)
+      + `Pure functions`
+          + Inputs `->` output
+          + No side-effects
+      + In `R`, use [`purrr`]{.alert}
+:::
+::::
+
+## Plain text tools
+
++ [`Pandoc`](https://pandoc.org)
+  + A universal document converter.
+  + Can create standalone documents using _templates_ with variables
++ [`Markdown`](https://daringfireball.net/projects/markdown/)
+  + A simple formatting syntax to easily write **human-readable** documents
+  + Documents can be converted to valid HTML, PDF, DOCX and other formats
++ [`VS Code`](https://code.visualstudio.com/)
+  + Based on `JavaScript`
+  + Rich _extensions_ ecosystem
+      + Coding style
+      + Markdown
+      + Python, R, Stata
+      + Remote servers
+
+# 2. Use Git
+
+## Git
+
+:::: {.columns}
+::: {.column width="50%"}
+
++ [Git book](https://git-scm.com/book/en/v2)
++ [Distributed]{.alert} version control system
+  + Version control **is not a backup system**
+  + Each collaborator has a copy of the entire history
+  + Git does not require [GitHub](https://github.com)
+  
+:::
+::: {.column width="50%"}
+
++ GitHub provides additional [functionality](https://github.com/features)
+    + Graphic interface
+    + Wikis
+    + Issue tracker
+    + Pages (create webpages)
+    + Releases (code binaries)
+    + CD/CI
+    + [`Codespaces`](https://github.com/features/codespaces)
+
+:::
+::::
+
+## Organizing a new project
+
++ Starting new project
++ Basic folders
+
+```bash
+$ mkdir new_project
+$ mkdir src doc dat
+```
+
++ Folder structure
+
+```bash
+new_project/
+├── dat    # data
+├── doc    # documents
+└── src    # source code
+```
+
+## Initialize git repository
+
+```bash
+$ git init
+```
+
+```bash
+new_project/
+├── .git        # Git creates this folder
+│   ├── HEAD
+│   ├── config
+│   ├── description
+│   ├── hooks
+│   │   ├── applypatch-msg.sample
+│   │   ├── commit-msg.sample
+│   │   ├── fsmonitor-watchman.sample
+│   │   ├── post-update.sample
+│   │   ├── pre-applypatch.sample
+│   │   ├── pre-commit.sample
+│   │   ├── pre-merge-commit.sample
+│   │   ├── pre-push.sample
+│   │   ├── pre-rebase.sample
+│   │   ├── pre-receive.sample
+│   │   ├── prepare-commit-msg.sample
+│   │   └── update.sample
+│   ├── info
+│   │   └── exclude
+│   ├── objects
+│   │   ├── info
+│   │   └── pack
+│   └── refs
+│       ├── heads
+│       └── tags
+├── dat
+├── doc
+└── src
+```
+
+## Add a remote repository
+
++ In a network or external drive
+
+```bash
+$ git init --bare /d/bare-repos/new_project.git
+$
+$ git remote add backup /d/bare-repos/new_project.git
+```
+
++ In a GitHub server (`https`)
+
+```bash
+$ git remote add origin https://github.com/username/new_project.git
+```
+
++ In a GitLab server (`ssh`)
+
+```bash
+$ git remote add gitlab git@gitlab.com:username/new_project.git
+```
+
+## Quick Git tutorial
+
+See more at <https://git-scm.com/docs/gittutorial>
+
+:::: {.columns}
+::: {.column width="50%"}
+
+- clone, status
+
+```bash
+$ git                       # Display basic help
+$ git help clone            # Open help page for clone on browser
+$ git status                # Display status of repository
+$ git log --oneline         # Display commit logs, one line summary per commit
+```
+
+- create branch, rename, untrack
+
+```bash
+$ git branch                # Show local branches
+$ git branch newbranch      # Create branch newbranch
+$ git mv file1 file2        # Rename file1 to file2
+$ git rm file1              # Delete file1 from index
+```
+:::
+::: {.column width="50%"}
+
+- stage, commit, push
+
+```bash
+$ git add --all             # Add all files to index
+$ git commit -m "Message"   # Commit changes with message
+$ git push -u origin master # Push and track branch master to origin
+$ git ls-files              # List files in index
+```
+
+- move branch, fetch, merge
+
+```bash
+$ git checkout master       # Go to local branch master
+$ git fetch origin          # Fetch from remote origin
+$ git merge origin/master   # Merge remote branch into local
+$ git pull                  # Do not use git pull
+```
+:::
+::::
+
+## Git best practices
+
++ Commit related changes
++ Commit often
++ Don't commit half-done work
++ Test before you commit
++ Write good commit messages
++ Use branches
+  + Ex. `production`, `development`, `testing`
++ Agree on workflow with collaborators
+  + Ex. Only certain people can commit to `production`
+
+## Version control for data
+
++ [DVC](https://dvc.org) Based on `python`
++ [Dolt](https://github.com/dolthub/dolt) Based on `SQL`
++ [Git LFS](https://git-lfs.github.com/) Based on `Git`
+
+# 3. Use R-Markdown
+
+## R-Markdown
+
++ <https://bookdown.org/yihui/rmarkdown-cookbook>
++ RStudio's flavor of `Markdown`
++ Provides a framework for reproducible research:
+    + [literate programming](https://en.wikipedia.org/wiki/Literate_programming)
++ Allows you to include [`R code chunks`]{.alert} in the source document
+    + Inline code directives (mix code with plain text)
+    + The chunks are executed when the document is compiled
+    + Their output is included in the resulting report
++ Execute code chunks in various languages
+    + `R`, `python`, `Stata`, `bash`,`JS`
+    + Can register custom language engine
++ Create reusable templates
+    + Add parameters to document
+
+## Slide with R Output
+
+Code chunk:
+
+````markdown 
+```{{r cars, echo = TRUE, comment = ''}}
+summary(cars)
+```
+````
+
+Output:
+
+```{r cars}
+#| echo: true
+#| comment: ''
+summary(cars)
+```
+
+## R-Markdown output formats
+
++ Reports
++ Books
++ Notebooks
++ Presentations
++ Dashboards
++ Websites
++ Shiny apps
+
+## R-Markdown packages
+
++ [`pagedown`](https://github.com/rstudio/pagedown): paged HTML documents (letters, papers, ...)
++ [`officedown`](https://github.com/davidgohel/officedown): Word, PowerPoint
++ [`posterdown`](https://github.com/brentthorne/posterdown): posters
++ [`bookdown`](https://bookdown.org/): books
++ [`blogdown`](https://bookdown.org/yihui/blogdown/): website
++ [`hugodown`](https://hugodown.r-lib.org/): Hugo website
++ [`xaringan`](https://github.com/yihui/xaringan): HTML presentation
+
+## R-Markdown YAML header
+
+```yaml
+---
+title: "Title of the Report"
+author: "First Author and Second Author^[Thanks to our research assistant.]"
+date: '`r format(Sys.time(), "%B %d, %Y")`'
+output:
+  word_document:
+    fig_caption: yes
+    keep_md: yes
+    reference_docx: reference-template.docx
+fontsize: 12pt
+bibliography: bibliography.bib
+abstract: "A short summary of the report. The YAML header sets the title,
+  authors, date, output format, Word template, and bibliography in one place."
+---
+```
+
+# R packages
+
+## R packages
+
+See Chapter 2 in <https://r-pkgs.org/>
+
+```r
+library(devtools)
+library(fs)
+
+devtools::create_package('newpackage')    # Creates package folder
+usethis::use_git()                        # Initializes Git repo
+usethis::use_readme_md()                  # Creates `./Readme.md`
+usethis::use_mit_license()                # Creates `./LICENSE` and `./LICENSE.md`
+
+fs::dir_tree()                            # Displays folder tree
+usethis::use_package('dplyr')             # Imports `dplyr` into package
+usethis::use_r('first_function')          # Creates and opens `R/first_function.R`
+usethis::use_data_raw('new_data')         # Creates script `data-raw/new_data.R`
+
+devtools::load_all()                      # Loads scripts in `R/`
+devtools::document()                      # Uses `roxygen` to create documentation from comments
+devtools::check()                         # Checks package files
+devtools::install()                       # Installs the package
+```
+
+## Data in R package
+
++ [`data/ssrn_ids.rda`]{.alert}
+
+```r
+usethis::use_data_raw('ssrn_ids')
+```
+
+## Explain how the raw data is prepared
+
++ [`data-raw/ssrn_ids.R`]{.alert}
+
+```{.r code-line-numbers="false"}
+## code to prepare `ssrn_ids` dataset
+
+# SSRN has special page with COVID-19 research
+# MedRN: Interdisciplinary Coronavirus & Infectious Disease Related Research (Topic)
+# The results are sorted by downloads
+# The default page shows 50 results
+# As of 3/3/2021 there were 4,984  results in 100 pages
+main_url <- 'https://papers.ssrn.com/sol3/JELJOUR_Results.cfm?form_name=journalBrowse&journal_id=3526437'
+
+# Read first page of results site
+number_of_pages <- determine_number_of_pages_ssrn(main_url)
+
+# Form urls of pages
+urls <- paste0('https://papers.ssrn.com/sol3/JELJOUR_Results.cfm?npage=',1:number_of_pages,'&form_name=journalBrowse&journal_id=3526437&Network=no&lim=false')
+
+# Download the papers data in serial
+# Process slowly to not burden their server
+ssrn_ids <- list()
+
+
+for (i in 11:length(urls)) {
+
+  ssrn_ids[[i]] <- extract_ssrn_links(urls[[i]])
+  # Wait [2,10] seconds after each and [11,30] after each 10
+  if ( i %% 10 ) {
+    Sys.sleep(sample(2:10,1))
+  } else {
+    print(glue::glue('Finished processing results page No. {i} of {number_of_pages} total pages.'))
+    Sys.sleep(sample(11:30,1))
+  }
+}
+
+# Now we flatten the list
+ssrn_ids <- unlist(ssrn_ids)
+
+# Keep unique values
+ssrn_ids <- unique(ssrn_ids)
+
+## Finally, save data to package
+usethis::use_data(ssrn_ids, overwrite = TRUE)
+```
+
+## Document generated data
+
++ [`R/ssrn_ids.R`]{.alert}
+
+```r
+#' ssrn_ids
+#' Ids of COVID papers from SSRN
+#'
+#' @format A dataframe or character vector of length 4,612 containing SSNR paper ids
+#' @source https://www.ssrn.org from the special page on
+#'         MedRN: Interdisciplinary Coronavirus & Infectious Disease Related Research
+#'         Retrieved on 3/3/2021
+"ssrn_ids"
+```
+
+# 4. Use the Command Line 
+
+## Command line tools
+
++ Now:  [Git-bash]{.alert}
++ Soon: [WSL]{.alert}
+
+Tool   | Description
+-------|-----------------------------------------
+[`make`](https://www.gnu.org/software/make/manual/make.html#Syntax-of-Functions) |  Organize projects from the command line
+[`find`](https://www.gnu.org/software/findutils/) |  Find stuff on hard disk
+[`grep`](https://www.gnu.org/software/grep/) |  Search text strings in files
+[`sed` ](https://www.gnu.org/software/sed/) |  Stream editor, find/replace/insert/delete
+[`awk` ](https://www.gnu.org/software/gawk/manual/gawk.html) |  Process text data from files
+[`curl`](https://curl.se/) |  Transfer data with URLs
+
+### Try this
+
+```bash
+$ curl cht.sh
+$ curl cht.sh/grep
+$ curl cht.sh/make
+```
+
+# Dotfiles
+
+## `~/.ssh/config`
+
+```bash
+Host workserver
+  User username
+  HostName 192.0.2.10
+  ServerAliveInterval 360
+  ProxyJump username@gateway.example.com
+  IdentityFile ~/.ssh/id_ed25519
+
+Host github.com
+  HostName              ssh.github.com
+  Port                  443
+  ProxyCommand          /c/Program\ Files/Git/mingw64/bin/connect -H proxy.example.com:8080  %h %p
+  ServerAliveInterval   30
+  IdentityFile          ~/.ssh/id_ed25519
+```
+
+## `~/.gitconfig`
+
+```ini
+[user]
+# Change local user name and email in different repos with
+# git config --local user.email "other@example.com"
+	name = Your Name
+	email = you@example.com
+[http]
+	proxy =
+	sslVersion = tlsv1.2
+[https]
+	sslCAInfo = ~/certs/ca-bundle.crt
+	proxy =
+	sslVersion = tlsv1.2
+[http "https://github.example.com"]
+	proxy =
+	sslCAInfo = ~/certs/ca-bundle.crt
+	sslVersion = tlsv1.2
+[http "https://github.com"]
+	proxy = http://proxy.example.com:8080
+[core]
+	editor = code --wait
+	autocrlf = input
+	safecrlf = false
+```
+
+## `~/.Rprofile`
+
+```r
+## .Rprofile
+## R Studio Profile File
+
+## Add info for package development
+options(
+  usethis.full_name = "Your Name",
+  usethis.description = list(
+    `Authors@R` = 'person("First", "Last",
+    email = "you@example.com", role = c("aut", "cre"),
+    comment = c(ORCID = "0000-0000-0000-0000"))',
+    License = "MIT + file LICENSE",
+    Version = "0.0.0.9000"
+  ),
+  usethis.protocol  = "ssh"
+)
+
+## Set custom path for installed packages
+r <- R.version
+myPath <- .libPaths()
+# Add custom path
+myPath <- c(paste0("~/R/custom-lib/",r$major,".",r$minor), myPath)
+.libPaths(myPath)
+rm(r,myPath)
+
+# Options for Blogdown
+options(blogdown.ext = '.Rmd', blogdown.author = 'Your Name')
+
+## Options for messages to appear on first run.
+.First <- function(){
+  # Welcome message
+  message("Welcome back!\n","working directory is: ", getwd())
+  message("Proxy server is: " , Sys.getenv("http_proxy"))
+  message("HTTP User Agent is: " , options("HTTPUserAgent"))
+  message('R library path is ', .libPaths()[1])
+}
+```
+
+# Additional Tools
+
+## VS Code extensions
+
+:::: {.columns}
+::: {.column width="50%"}
++ Live Server
++ GitLens
++ Python
++ Markdown All in One
++ Markdown Preview Enhanced
++ Markdown Memo
++ Better comments
++ Bracket Pair Colorizer
+:::
+::: {.column width="50%"}
++ ESLint
++ Prettier - Code Formatter
++ Text Pastry
++ Prettify JSON
++ Remote Development
++ Remote - SSH: Edit configuration
++ Material Icon Theme
++ Cobalt2 Theme
+:::
+::::
+
+## Additional resources
+
++ [Reproducible research in R](https://monashdatafluency.github.io/r-rep-res/)
++ [Rmarkdown Cookbook](https://bookdown.org/yihui/rmarkdown-cookbook/)
++ [R best practices](https://kdestasio.github.io/post/r_best_practices/)
++ [Happy Git with R](https://happygitwithr.com/)
